@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>White House Property - Website v7 (with logo)</title>
+<meta name="description" content="White House Property Center: real estate consultants, investors and agents for rentals, plots and houses, and property management in Rawalpindi and Islamabad.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f2efe9; --paper-2:#e7e2d7; --white:#fbfaf7;
+    --ink:#1a2226; --slate:#212b30; --slate-2:#2b373d;
+    --clay:#b4553a; --clay-2:#d98a6c; --clay-soft:#f3e1d7;
+    --muted:#646b6e; --line:#d4cdbf; --text:#1f2629;
+    --ease:cubic-bezier(.22,.61,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.65;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.015em;font-variation-settings:"opsz" 96}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  svg{display:block;max-width:100%}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(22px,5vw,72px)}
+  section{position:relative;padding:clamp(80px,10vw,150px) 0}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--clay)}
+  .eyebrow::before{content:"";width:36px;height:2px;background:var(--clay);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease) .2s}
+  .in .eyebrow::before,.eyebrow.in::before{transform:scaleX(1)}
+  .head{margin-bottom:clamp(44px,5.5vw,84px);max-width:780px}
+  .head h2{font-size:clamp(2.6rem,5.4vw,5.2rem);margin-top:20px}
+  .head p{margin-top:20px;color:var(--muted);font-size:1.02rem;max-width:560px}
+  .dark{background:var(--slate);color:#e7e3da}
+  .dark h2,.dark h3{color:#f6f2ea}
+  .dark .head p{color:#9fa7a8}
+
+  /* Logo: the artwork has a white frame, so it sits on a white tile on dark backgrounds */
+  .logo{height:58px;width:58px;object-fit:contain;background:#fff;padding:4px;flex:0 0 auto;transition:height .6s var(--ease),width .6s var(--ease)}
+  .logo.lg{height:150px;width:150px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .logo.sm{height:88px;width:88px}
+
+  .words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  .words .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+  .words.in .w>span{transform:none}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 30px;font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--clay);background:var(--clay);color:#fff;cursor:pointer;position:relative;overflow:hidden;transition:color .5s var(--ease),border-color .5s,transform .5s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .6s var(--ease);z-index:-1}
+  .btn:hover{border-color:var(--ink);color:#fff;transform:translateY(-2px)}
+  .btn:hover::before{transform:none}
+  .btn.ghost{background:transparent;color:#f6f2ea;border-color:rgba(246,242,234,.55)}
+  .btn.ghost::before{background:#f6f2ea}
+  .btn.ghost:hover{color:var(--ink)}
+  .btn.wa{background:#23734f;border-color:#23734f}
+  .btn.wa::before{background:#18553a}
+  .btn.sm{padding:13px 20px;font-size:.64rem}
+  .btn.block{width:100%}
+  .link{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+  .link::after{content:"";width:28px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+  .link:hover::after{width:52px}
+  .link:hover{color:var(--clay)}
+
+  /* ===== Header ===== */
+  header{position:fixed;inset:0 0 auto;z-index:80;height:112px;display:flex;align-items:center;color:#f6f2ea;transition:height .6s var(--ease),background .6s,color .6s,box-shadow .6s}
+  header.solid{height:86px;background:rgba(242,239,233,.97);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  header.solid .logo{height:62px;width:62px}
+  header .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:0 0 auto}
+  .bname{font-family:Fraunces,serif;font-size:1.3rem;font-weight:600;line-height:1.1;white-space:nowrap}
+  .bname small{display:block;font-family:Manrope,sans-serif;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;margin-top:6px;color:var(--clay-2);font-weight:700}
+  header.solid .bname small{color:var(--clay)}
+  nav.main{display:flex;align-items:center;gap:30px}
+  nav.main a:not(.btn){font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;position:relative;padding:8px 0}
+  nav.main a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--clay);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+  nav.main a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+  nav.main .btn{padding:12px 18px;font-size:.62rem;color:#fff}
+  header.solid nav.main .btn{background:var(--ink);border-color:var(--ink)}
+  header.solid nav.main .btn::before{background:var(--clay)}
+  .menu-btn{display:none;background:none;border:1px solid rgba(246,242,234,.45);color:inherit;font:inherit;font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:10px 16px;position:relative;z-index:2}
+  header.solid .menu-btn{border-color:var(--line)}
+  .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--clay-2);width:0}
+  @media (max-width:1080px){
+    .menu-btn{display:block}
+    nav.main{position:fixed;inset:0;background:var(--slate);color:#f6f2ea;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 clamp(24px,7vw,64px);clip-path:circle(0% at 92% 5%);transition:clip-path .9s var(--ease-io);pointer-events:none}
+    nav.main.open{clip-path:circle(150% at 92% 5%);pointer-events:auto}
+    nav.main a:not(.btn){font-family:Fraunces,serif;font-size:2.5rem;font-weight:500;letter-spacing:0;text-transform:none;padding:10px 0;opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    nav.main a:not(.btn)::after{display:none}
+    nav.main.open a:not(.btn){opacity:1;transform:none}
+    nav.main.open a:nth-child(1){transition-delay:.2s}nav.main.open a:nth-child(2){transition-delay:.25s}nav.main.open a:nth-child(3){transition-delay:.3s}
+    nav.main.open a:nth-child(4){transition-delay:.35s}nav.main.open a:nth-child(5){transition-delay:.4s}nav.main.open a:nth-child(6){transition-delay:.45s}
+    nav.main .btn{margin-top:30px;background:var(--clay);border-color:var(--clay);color:#fff;opacity:0;transform:translateY(22px);transition:opacity .6s .5s,transform .6s .5s}
+    nav.main.open .btn{opacity:1;transform:none}
+    header.open{color:#f6f2ea}
+    header.open .bname small{color:var(--clay-2)}
+  }
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#f6f2ea;overflow:hidden;background:var(--slate)}
+  .hero-bg{position:absolute;inset:-6% 0 0;z-index:0}
+  .hero-bg .scene{width:100%;height:100%;transform:scale(1.14);animation:settle 18s var(--ease) forwards}
+  @keyframes settle{to{transform:scale(1)}}
+  .hero-bg svg{width:100%;height:100%}
+  .hero-bg .layer{will-change:transform}
+  .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(26,34,38,.55) 0%,rgba(26,34,38,0) 28%,rgba(26,34,38,.25) 55%,rgba(26,34,38,.94) 100%),linear-gradient(90deg,rgba(26,34,38,.55),rgba(26,34,38,0) 65%)}
+  .hero-inner{position:relative;z-index:2;padding-top:170px;padding-bottom:clamp(56px,8vh,96px)}
+  .hero-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;animation:fade 1.2s .1s var(--ease) both}
+  .hero-top .tagline{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-2)}
+  .hero h1{font-size:clamp(3.2rem,min(8.4vw,15vh),8.4rem);line-height:.94;margin:26px 0 0;letter-spacing:-.025em}
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em}
+  .hero h1 .line>span{display:inline-block;transform:translateY(105%);animation:lineUp 1.3s var(--ease) forwards}
+  .hero h1 .line:nth-of-type(2)>span{animation-delay:.16s}
+  .hero h1 em{color:var(--clay-2);font-style:italic}
+  @keyframes lineUp{to{transform:none}}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap;margin-top:clamp(20px,4vh,40px);opacity:0;animation:fade 1.2s .8s var(--ease) forwards}
+  .hero .row p{max-width:430px;color:#d3d0c7;font-size:.98rem}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  @keyframes fade{to{opacity:1}}
+  .hero .scroll{position:absolute;right:clamp(22px,5vw,72px);bottom:40px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--clay-2);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;writing-mode:vertical-rl;opacity:0;animation:fade 1s 1.4s forwards}
+  .scroll i{display:block;width:1px;height:64px;background:rgba(217,138,108,.3);position:relative;overflow:hidden}
+  .scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--clay-2);animation:drop 2.4s var(--ease-io) infinite}
+  @keyframes drop{to{top:110%}}
+
+  /* ===== Ticker ===== */
+  .ticker{background:var(--clay);color:#fff;overflow:hidden;padding:20px 0;position:relative;z-index:3}
+  .ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
+  .ticker span{font-family:Fraunces,serif;font-size:1.5rem;font-style:italic;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+  .ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay-soft);opacity:.8}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ===== Search ===== */
+  #search{padding:0;background:var(--paper)}
+  .search{position:relative;z-index:3;margin-top:-56px;background:var(--white);padding:30px clamp(22px,3vw,44px);display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr auto;gap:30px;align-items:end;box-shadow:0 30px 70px rgba(26,34,38,.13);border-top:3px solid var(--clay)}
+  .lbl{display:block;font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .seg{display:inline-flex;gap:22px}
+  .seg button{background:none;border:0;border-bottom:1.5px solid transparent;padding:4px 0;font:inherit;font-family:Fraunces,serif;font-size:1.45rem;font-weight:500;color:#9aa0a0;cursor:pointer;transition:color .4s,border-color .4s}
+  .seg button[aria-pressed="true"]{color:var(--ink);border-color:var(--clay)}
+  select,input,textarea{font:inherit;color:var(--text);width:100%;padding:11px 0;border:0;border-bottom:1px solid #b9b3a4;background:transparent;border-radius:0;transition:border-color .4s}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--clay)}
+  input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b33b3b}
+  .err{display:none;color:#a33232;font-size:.78rem;margin-top:6px}
+  .err.show{display:block}
+
+  /* ===== Stats ===== */
+  .stats{padding:clamp(64px,7vw,100px) 0 clamp(56px,6vw,84px)}
+  .stats .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:clamp(20px,3vw,48px);align-items:end}
+  .stat{border-top:1px solid var(--line);padding-top:22px}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:clamp(3.2rem,5.6vw,5.4rem);font-weight:500;line-height:.9;color:var(--ink)}
+  .stat b em{font-style:normal;color:var(--clay);font-size:.5em;margin-left:4px}
+  .stat > span{display:block;margin-top:14px;font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);max-width:180px}
+
+  /* ===== Services ===== */
+  .svc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,5vw,84px);align-items:stretch}
+  .svc-feature{position:relative;min-height:600px;overflow:hidden;background:var(--slate);color:#f6f2ea;display:flex;align-items:flex-end}
+  .svc-feature .art{position:absolute;inset:0}
+  .svc-feature .art svg{width:100%;height:100%;transition:transform 2s var(--ease)}
+  .svc-feature:hover .art svg{transform:scale(1.05)}
+  .svc-feature .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,34,38,.95) 0%,rgba(26,34,38,.15) 58%,rgba(26,34,38,0) 100%)}
+  .svc-feature .txt{position:relative;z-index:1;padding:clamp(28px,4vw,52px);max-width:520px}
+  .svc-feature h3{font-size:clamp(2.8rem,4.6vw,4.3rem);margin:14px 0 14px}
+  .svc-feature p{color:#cfcac0;max-width:420px}
+  .svc-feature .link{margin-top:24px;color:#f6f2ea}
+  .svc-feature .eyebrow{color:var(--clay-2)}
+  .svc-list{display:flex;flex-direction:column}
+  .svc-row{flex:1;display:grid;grid-template-columns:64px 1fr;gap:10px 18px;align-content:center;padding:30px 0;border-top:1px solid var(--line);transition:padding .7s var(--ease),background .7s}
+  .svc-row:last-child{border-bottom:1px solid var(--line)}
+  .svc-row .no{font-family:Fraunces,serif;font-size:1.1rem;color:var(--clay);font-weight:600;padding-top:8px}
+  .svc-row h3{font-size:2.2rem}
+  .svc-row p{grid-column:2;color:var(--muted);font-size:.94rem;max-width:460px}
+  .svc-row .link{grid-column:2;justify-self:start;margin-top:4px}
+  .svc-row:hover{padding-left:14px}
+
+  /* ===== Listings ===== */
+  .filters{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:54px;border-bottom:1px solid rgba(246,242,234,.14)}
+  .chips{display:flex;gap:28px;flex-wrap:wrap}
+  .chip{background:none;border:0;padding:6px 0;font:inherit;font-family:Fraunces,serif;font-size:1.35rem;color:#838b8d;cursor:pointer;border-bottom:1.5px solid transparent;transition:color .5s,border-color .5s}
+  .chip:hover{color:#f6f2ea}
+  .chip[aria-pressed="true"]{color:var(--clay-2);border-color:var(--clay-2)}
+  .fbar{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+  .fbar>div{min-width:190px}
+  .fbar input,.fbar select{background:transparent;border-color:#4a5459;color:#f6f2ea}
+  .fbar input::placeholder{color:#7f888a}
+  .fbar select option{color:var(--text)}
+  .lgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,6vw,80px) clamp(18px,3vw,40px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .lgrid.swap{opacity:0;transform:translateY(18px)}
+  .lcard{grid-column:span 6;position:relative}
+  .lcard.feat{grid-column:span 12}
+  .lcard:nth-child(even):not(.feat){margin-top:clamp(0px,7vw,120px)}
+  .frame{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--slate-2)}
+  .lcard.feat .frame{aspect-ratio:21/9}
+  .frame .art{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease-io)}
+  .frame .art.in{clip-path:inset(0 0 0 0)}
+  .frame .art>svg{width:100%;height:100%;transform:scale(1.15);transition:transform 2.4s var(--ease)}
+  .frame .art.in>svg{transform:scale(1)}
+  .lcard:hover .frame .art.in>svg{transform:scale(1.06);transition-duration:1.6s}
+  .tag{position:absolute;top:16px;left:16px;z-index:2;background:var(--clay);color:#fff;font-size:.58rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px}
+  .tag.s{left:auto;right:16px;background:rgba(26,34,38,.7);color:#f6f2ea;border:1px solid rgba(246,242,234,.35)}
+  .slot{position:absolute;left:16px;bottom:14px;z-index:2;font-size:.58rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-2)}
+  .info{display:grid;grid-template-columns:1fr auto;gap:6px 20px;margin-top:24px;align-items:start}
+  .info .loc{grid-column:1/-1;font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8f9698}
+  .info h3{font-size:2rem}
+  .info .price{font-family:Fraunces,serif;font-size:1.35rem;color:var(--clay-2);text-align:right;line-height:1.1;padding-top:4px}
+  .specs{grid-column:1/-1;display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:6px;font-size:.78rem;color:#aeb4b3}
+  .specs span+span::before{content:"/";margin-right:16px;color:#55605f}
+  .info p{grid-column:1/-1;color:#9ca4a5;font-size:.92rem;margin-top:4px;max-width:520px}
+  .info .link{grid-column:1/-1;margin-top:16px;color:#f6f2ea}
+  .info .link:hover{color:var(--clay-2)}
+  .empty{display:none;padding:60px 0;color:#9ca4a5;text-align:center;border-top:1px solid rgba(246,242,234,.14)}
+  .empty.show{display:block}
+  .empty a{color:var(--clay-2)}
+
+  /* ===== Process ===== */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px)}
+  .track{position:absolute;top:21px;left:0;right:0;height:1px;background:var(--line)}
+  .track i{position:absolute;inset:0;background:var(--clay);transform:scaleX(var(--p,0));transform-origin:left}
+  .step{position:relative;padding-top:64px}
+  .step .n{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--paper);border:1.5px solid var(--clay);display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.15rem;color:var(--clay);font-weight:600;transition:background .5s,color .5s}
+  .step:hover .n{background:var(--clay);color:#fff}
+  .step h3{font-size:2rem;margin-bottom:12px}
+  .step p{color:var(--muted);font-size:.94rem;max-width:280px}
+
+  /* ===== About ===== */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,120px);align-items:center}
+  .about .frame{aspect-ratio:4/5}
+  .about .cap{margin-top:16px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .about h2{font-size:clamp(2.6rem,4.8vw,4.6rem);margin:20px 0 24px}
+  .about p.body{color:var(--muted);font-size:1.02rem;max-width:520px}
+  .yrs{display:flex;align-items:baseline;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+  .yrs b{font-family:Fraunces,serif;font-size:5.6rem;font-weight:500;line-height:.85;color:var(--clay)}
+  .yrs span{font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);max-width:200px;line-height:1.7}
+  .addr{margin-top:30px;font-size:.92rem;color:var(--muted)}
+  .badge-card{background:var(--white);padding:clamp(28px,4vw,48px);box-shadow:0 30px 70px rgba(26,34,38,.1);display:flex;flex-direction:column;align-items:flex-start;gap:22px;border-top:3px solid var(--clay)}
+  .badge-card .logo.lg{height:auto;width:100%;max-width:300px;padding:0;background:transparent;box-shadow:none}
+  .badge-card p{color:var(--muted);font-size:.95rem}
+
+  /* ===== FAQ ===== */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,130px);align-items:start}
+  .faq-grid h2{font-size:clamp(2.6rem,4.8vw,4.6rem);margin-top:20px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:Fraunces,serif;font-size:1.5rem;font-weight:500;transition:color .4s}
+  summary:hover{color:var(--clay)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";flex:0 0 14px;height:14px;background:linear-gradient(var(--clay),var(--clay)) center/100% 1.5px no-repeat,linear-gradient(var(--clay),var(--clay)) center/1.5px 100% no-repeat;transition:transform .6s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 28px;color:var(--muted);max-width:640px;animation:fade .6s var(--ease) both}
+
+  /* ===== Contact ===== */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(48px,7vw,120px);align-items:start}
+  .contact h2{font-size:clamp(2.6rem,4.8vw,4.6rem);margin-top:20px}
+  .clist{margin-top:40px;border-top:1px solid var(--line)}
+  .ci{display:grid;gap:4px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .6s var(--ease),color .4s}
+  a.ci:hover{padding-left:12px;color:var(--clay)}
+  .ci .k{font-size:.6rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--clay)}
+  .ci .v{font-size:1rem;font-weight:600}
+  .hrs{margin-top:18px;font-size:.84rem;color:var(--muted)}
+  form.lead{background:var(--white);padding:clamp(28px,4vw,52px);display:grid;gap:24px;box-shadow:0 30px 80px rgba(26,34,38,.08);border-top:3px solid var(--clay)}
+  form.lead h3{font-size:2.5rem}
+  form.lead .sub{color:var(--muted);font-size:.88rem;margin-top:-12px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .fld{display:grid;gap:4px}
+  .fld label,.fld .lbl{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .fld select,.fld input,.fld textarea{background:transparent}
+  .fld textarea{resize:vertical;min-height:88px}
+  .checkrow{display:flex;gap:14px;align-items:flex-start;font-size:.86rem;color:var(--muted);line-height:1.6}
+  .checkrow input{width:auto;margin-top:5px;accent-color:var(--clay)}
+  .hp{position:absolute;left:-9999px;width:0;height:0;overflow:hidden}
+  .done{display:none;padding-top:24px;border-top:1px solid var(--clay)}
+  .done.show{display:block;animation:fade .8s var(--ease) forwards;opacity:0}
+  .done h4{font-family:Fraunces,serif;font-size:1.6rem;font-weight:500;margin-bottom:8px}
+  .done p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .fine{font-size:.76rem;color:var(--muted)}
+
+  /* ===== Careers ===== */
+  .careers{background:var(--clay-soft);padding:clamp(64px,8vw,104px) 0;overflow:hidden}
+  .careers .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap}
+  .careers h3{font-size:clamp(3rem,6vw,5.4rem);margin-top:18px}
+  .careers p{margin-top:14px;color:#6d4a3c;max-width:460px}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ink);color:#9aa3a4;padding:clamp(64px,8vw,104px) 0 32px}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px}
+  footer h4{font-size:.62rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--clay-2);margin-bottom:18px}
+  footer a{display:block;color:#cdd3d2;text-decoration:none;margin-bottom:10px;font-size:.92rem;transition:color .5s,padding .5s var(--ease)}
+  footer a:hover{color:var(--clay-2);padding-left:6px}
+  .social{display:flex;gap:16px 20px;margin-top:24px;flex-wrap:wrap}
+  .social a{margin:0;font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .social a:hover{padding-left:0}
+  .fbottom{margin-top:64px;padding-top:22px;border-top:1px solid rgba(246,242,234,.1);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.78rem;color:#7b8486}
+
+  /* ===== Sample reviews ===== */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+  .quote{background:var(--white);padding:36px;border-top:3px solid var(--clay);box-shadow:0 24px 60px rgba(26,34,38,.08);display:flex;flex-direction:column;gap:22px;margin:0}
+  .quote .s{align-self:flex-start;font-size:.56rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);border:1px solid var(--clay);padding:5px 10px}
+  .quote p{font-family:Fraunces,serif;font-size:1.25rem;line-height:1.45;color:var(--ink)}
+  .quote cite{font-style:normal;font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:auto}
+
+  /* ===== Reveals ===== */
+  .rise{opacity:0;transform:translateY(44px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+  .rise.in{opacity:1;transform:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+  .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease-io)}
+  .wipe.in{clip-path:inset(0 0 0 0)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    .search{grid-template-columns:1fr 1fr;gap:26px}
+    .search > div:first-child{grid-column:1/-1}
+    .search .btn{grid-column:1/-1;justify-self:start}
+    .stats .wrap{grid-template-columns:1fr 1fr;row-gap:44px}
+    .svc-grid,.about,.contact,.faq-grid,.quotes{grid-template-columns:1fr}
+    .svc-feature{min-height:460px}
+    .steps{grid-template-columns:1fr 1fr;row-gap:56px}
+    .track{display:none}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .lcard,.lcard.feat{grid-column:span 12}
+    .lcard:nth-child(even):not(.feat){margin-top:0}
+    .lcard.feat .frame{aspect-ratio:16/9}
+  }
+  @media (max-width:640px){
+    .logo{height:50px;width:50px}
+    header.solid .logo{height:50px;width:50px}
+    .hero-inner{padding-top:150px}
+    .hero .row{flex-direction:column;align-items:flex-start}
+    .hero .scroll{display:none}
+    .search{grid-template-columns:1fr;margin-top:-36px;padding:26px 22px}
+    .g2{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .svc-row h3{font-size:1.9rem}
+    .fgrid{grid-template-columns:1fr}
+    .info{grid-template-columns:1fr}
+    .info .price{text-align:left}
+    .yrs b{font-size:4.4rem}
+    .bname{display:none}
+    .ticker span{font-size:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rise,.wipe{opacity:1;transform:none;clip-path:none}
+    .words .w>span{transform:none}
+    .hero h1 .line>span{transform:none}
+    .hero .row,.hero .scroll,.hero-top{opacity:1}
+    .frame .art{clip-path:none}
+    .frame .art>svg{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="White House Property Center home">
+      <img class="logo" src="logo.png" alt="White House Property Center logo">
+      <span class="bname">White House<small>Property Center</small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#listings">Properties</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">Questions</a>
+      <a href="#careers">Careers</a>
+      <a class="btn" href="#contact">Enquire</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="scene">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a3428"/><stop offset=".45" stop-color="#2a2524"/><stop offset="1" stop-color="#151b1e"/>
+          </linearGradient>
+          <radialGradient id="hsun" cx=".7" cy=".5" r=".38">
+            <stop offset="0" stop-color="#e88f68" stop-opacity=".55"/><stop offset="1" stop-color="#e88f68" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#1f2326"/>
+          </linearGradient>
+          <linearGradient id="face2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#34302b"/><stop offset="1" stop-color="#1c2124"/>
+          </linearGradient>
+          <pattern id="wins" width="46" height="60" patternUnits="userSpaceOnUse">
+            <rect x="6" y="8" width="30" height="40" fill="#f2b48f" fill-opacity=".28"/>
+          </pattern>
+          <pattern id="wins2" width="34" height="34" patternUnits="userSpaceOnUse">
+            <rect x="5" y="5" width="22" height="22" fill="#f2b48f" fill-opacity=".18"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="900" fill="url(#hsky)"/>
+        <rect width="1600" height="900" fill="url(#hsun)"/>
+        <g class="layer" data-speed=".05"><path d="M0 640 Q200 560 420 610 T860 600 T1300 580 T1600 620 V900 H0Z" fill="#171c1f"/></g>
+        <g class="layer" data-speed=".12">
+          <rect x="120" y="360" width="360" height="380" fill="url(#face)"/>
+          <rect x="120" y="340" width="360" height="22" fill="#4a4540"/>
+          <rect x="120" y="360" width="360" height="380" fill="url(#wins)"/>
+          <rect x="490" y="250" width="250" height="490" fill="url(#face2)"/>
+          <rect x="490" y="232" width="250" height="20" fill="#4a4540"/>
+          <rect x="490" y="250" width="250" height="490" fill="url(#wins2)"/>
+          <rect x="760" y="420" width="300" height="320" fill="url(#face)"/>
+          <rect x="740" y="402" width="340" height="20" fill="#4a4540"/>
+          <rect x="760" y="420" width="300" height="320" fill="url(#wins)"/>
+          <rect x="1080" y="300" width="200" height="440" fill="url(#face2)"/>
+          <rect x="1080" y="282" width="200" height="20" fill="#4a4540"/>
+          <rect x="1080" y="300" width="200" height="440" fill="url(#wins2)"/>
+          <rect x="1300" y="470" width="320" height="270" fill="url(#face)"/>
+          <rect x="1300" y="452" width="320" height="20" fill="#4a4540"/>
+        </g>
+        <g class="layer" data-speed=".2" fill="none" stroke="#f2b48f" stroke-opacity=".35" stroke-width="1.2">
+          <path d="M120 740 H1620"/><path d="M160 760 H1580" stroke-opacity=".18"/>
+        </g>
+        <rect y="770" width="1600" height="130" fill="#101416"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <img class="logo lg" src="logo.png" alt="White House Property Center logo">
+      <span class="tagline">Real Estate Consultants, Investors &amp; Agents</span>
+    </div>
+    <h1>
+      <span class="line"><span>Property,</span></span>
+      <span class="line"><span>composed <em>with care.</em></span></span>
+    </h1>
+    <div class="row">
+      <p>White House Property Center helps families, investors and owners rent, buy and manage residential and commercial property, with clear guidance at every step.</p>
+      <div class="ctas">
+        <a class="btn" href="#listings">View properties</a>
+        <a class="btn ghost" href="#contact">Speak to an advisor</a>
+      </div>
+    </div>
+  </div>
+  <a class="scroll" href="#ticker" aria-label="Scroll down">Scroll<i></i></a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" id="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Rentals</span><span>Sales</span><span>Management</span><span>Guidance</span><span>Bahria Town</span><span>DHA</span><span>Islamabad</span><span>Rawalpindi</span>
+    <span>Rentals</span><span>Sales</span><span>Management</span><span>Guidance</span><span>Bahria Town</span><span>DHA</span><span>Islamabad</span><span>Rawalpindi</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<section id="search">
+  <div class="wrap">
+    <form class="search" id="qs" novalidate aria-label="Quick property search">
+      <div>
+        <span class="lbl">I am looking to</span>
+        <div class="seg" role="group" aria-label="Purpose">
+          <button type="button" aria-pressed="true" data-p="rent">Rent</button>
+          <button type="button" aria-pressed="false" data-p="buy">Buy</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="qType">Property type</label>
+        <select id="qType"><option value="">Any type</option><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option></select>
+      </div>
+      <div>
+        <label class="lbl" for="qArea">Area</label>
+        <select id="qArea"><option value="">Any area</option><option>Bahria Town</option><option>DHA</option><option>Islamabad</option><option>Rawalpindi</option></select>
+      </div>
+      <div>
+        <label class="lbl" for="qBudget">Budget</label>
+        <select id="qBudget"><option value="">Any budget</option><option>Lower range</option><option>Middle range</option><option>Upper range</option></select>
+      </div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat rise"><b><span data-count="20">20</span><em>+</em></b><span>Years in the sector</span></div>
+    <div class="stat rise d1"><b><span data-count="8">8</span><em>K+</em></b><span>Community followers</span></div>
+    <div class="stat rise d2"><b><span data-count="92">92</span><em>%</em></b><span>Would recommend (6 reviews)</span></div>
+    <div class="stat rise d3"><b><span data-count="2">2</span></b><span>Core areas: Islamabad &amp; Rawalpindi</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rise">What we do</span>
+      <h2 class="words"><span class="w"><span style="--i:0">Four</span></span> <span class="w"><span style="--i:1">ways</span></span> <span class="w"><span style="--i:2">we</span></span> <span class="w"><span style="--i:3">can</span></span> <span class="w"><span style="--i:4">help</span></span></h2>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-feature rise">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3428"/><stop offset="1" stop-color="#1c2326"/></linearGradient></defs>
+            <rect width="800" height="800" fill="url(#sf)"/>
+            <circle cx="560" cy="250" r="110" fill="#e88f68" fill-opacity=".25"/>
+            <g fill="#2b2f32"><rect x="120" y="300" width="560" height="400"/><rect x="200" y="200" width="200" height="100"/></g>
+            <g fill="#f2b48f" fill-opacity=".3">
+              <rect x="150" y="340" width="90" height="70"/><rect x="270" y="340" width="90" height="70"/><rect x="390" y="340" width="90" height="70"/><rect x="510" y="340" width="90" height="70"/>
+              <rect x="150" y="450" width="90" height="70"/><rect x="270" y="450" width="90" height="70"/><rect x="390" y="450" width="90" height="70"/><rect x="510" y="450" width="90" height="70"/>
+            </g>
+            <rect y="700" width="800" height="100" fill="#121619"/>
+          </svg>
+        </div>
+        <div class="shade"></div>
+        <div class="txt">
+          <span class="eyebrow">01</span>
+          <h3>Rentals</h3>
+          <p>Houses and apartments for families, executives and professionals, with viewings arranged around your schedule.</p>
+          <a class="link" href="#listings">View rentals</a>
+        </div>
+      </article>
+      <div class="svc-list">
+        <div class="svc-row rise"><span class="no">02</span><h3>Sales</h3><p>Houses, plots and investment properties in Islamabad and Rawalpindi, including DHA and Bahria Town areas.</p><a class="link" href="#listings">View for sale</a></div>
+        <div class="svc-row rise d1"><span class="no">03</span><h3>Management</h3><p>Ongoing support for owners, covering tenant coordination, rent follow-up and maintenance scheduling.</p><a class="link" href="#contact">Ask about management</a></div>
+        <div class="svc-row rise d2"><span class="no">04</span><h3>Guidance</h3><p>Plain-language help with key property terms such as registry, Fard, Intiqal, NOC, possession and token.</p><a class="link" href="#faq">Read common questions</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="listings" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rise">Properties</span>
+      <h2 class="words"><span class="w"><span style="--i:0">Featured</span></span> <span class="w"><span style="--i:1">listings</span></span></h2>
+      <p class="rise">Cards marked <strong>Sample</strong> are placeholders. Only the first listing is a current property, and its photographs are still to come.</p>
+    </div>
+
+    <div class="filters rise">
+      <div class="chips" role="group" aria-label="Filter by purpose">
+        <button class="chip" type="button" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="rent">For rent</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="buy">For sale</button>
+      </div>
+      <div class="fbar">
+        <div><label class="lbl" for="fSearch">Search</label><input type="search" id="fSearch" placeholder="Name or area"></div>
+        <div><label class="lbl" for="fType">Type</label>
+          <select id="fType"><option value="">All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="lgrid" id="grid"></div>
+    <div class="empty" id="empty">No properties match these filters. <a href="#contact">Tell us what you are looking for</a> and we will follow up.</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rise">How it works</span>
+      <h2 class="words"><span class="w"><span style="--i:0">Four</span></span> <span class="w"><span style="--i:1">steps,</span></span> <span class="w"><span style="--i:2">no</span></span> <span class="w"><span style="--i:3">surprises</span></span></h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="track"><i></i></div>
+      <div class="step rise"><span class="n">1</span><h3>Share your goal</h3><p>Tell us whether you want to rent, buy, sell or manage, along with your area and timing.</p></div>
+      <div class="step rise d1"><span class="n">2</span><h3>Review options</h3><p>We shortlist properties that match your needs and explain the trade-offs.</p></div>
+      <div class="step rise d2"><span class="n">3</span><h3>Visit and check</h3><p>We arrange viewings and walk you through the paperwork before you commit.</p></div>
+      <div class="step rise d3"><span class="n">4</span><h3>Move forward</h3><p>We stay with you through agreement, handover and afterwards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--paper-2)">
+  <div class="wrap about">
+    <div class="rise badge-card">
+      <img class="logo lg" src="logo.png" alt="White House Property Center logo, real estate consultants, investors and agents">
+      <p>Real estate consultants, investors and agents, serving Islamabad and Rawalpindi.</p>
+    </div>
+    <div>
+      <span class="eyebrow rise">About us</span>
+      <h2 class="words"><span class="w"><span style="--i:0">A</span></span> <span class="w"><span style="--i:1">name</span></span> <span class="w"><span style="--i:2">trusted</span></span> <span class="w"><span style="--i:3">for</span></span> <span class="w"><span style="--i:4">two</span></span> <span class="w"><span style="--i:5">decades</span></span></h2>
+      <p class="body rise">White House Property Center is a property management and real estate company based in Bahria Town Phase 7, Islamabad. We focus on clear information and steady follow-through, from the first enquiry to the final handover.</p>
+      <div class="yrs rise"><b>20+</b><span>Years serving owners, tenants and buyers</span></div>
+      <p class="addr rise">Plaza #15, Mini Commercial, Express Way, Phase 7, Bahria Town, Islamabad 46220</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow rise">Questions</span>
+      <h2 class="words"><span class="w"><span style="--i:0">Common</span></span> <span class="w"><span style="--i:1">questions</span></span></h2>
+    </div>
+    <div class="rise d1">
+      <details open><summary>How do I start an enquiry?</summary><p>Use the form below, call the office, or message us on WhatsApp. Include what you are looking for and your area, and we will respond.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>We focus on Islamabad and Rawalpindi, with particular experience in Bahria Town and DHA.</p></details>
+      <details><summary>Do you help with property paperwork?</summary><p>Yes. We explain key terms such as registry, Fard, Intiqal, NOC, possession and token so you understand each document before you commit.</p></details>
+      <details><summary>Can you manage a property I already own?</summary><p>Yes. Our management service covers tenant coordination, rent follow-up and maintenance scheduling. Send an enquiry to discuss the details.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE REVIEWS -->
+<section id="reviews" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rise">Client feedback</span>
+      <h2 class="rise">What clients say</h2>
+      <p class="rise">These reviews are sample text only. Replace them with written permission from real clients before publishing.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote rise"><span class="s">Sample</span><p>“The team explained every document before we signed. It felt like having a knowledgeable friend in the process.”</p><cite>Sample client, Bahria Town</cite></figure>
+      <figure class="quote rise d1"><span class="s">Sample</span><p>“Viewings were arranged around my work schedule, and the follow-up was prompt and clear.”</p><cite>Sample client, Islamabad</cite></figure>
+      <figure class="quote rise d2"><span class="s">Sample</span><p>“They managed our rental from start to finish. Tenant coordination and rent follow-up were handled well.”</p><cite>Sample owner, Rawalpindi</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--paper)">
+  <div class="wrap contact">
+    <div class="rise">
+      <span class="eyebrow">Contact</span>
+      <h2 class="words"><span class="w"><span style="--i:0">Let's</span></span> <span class="w"><span style="--i:1">find</span></span> <span class="w"><span style="--i:2">your</span></span> <span class="w"><span style="--i:3">next</span></span> <span class="w"><span style="--i:4">property</span></span></h2>
+      <p style="color:var(--muted);margin-top:20px;max-width:460px">Send us your requirements, or reach the office directly.</p>
+      <div class="clist">
+        <a class="ci" href="tel:+923340800303"><span class="k">Phone</span><span class="v">0334 0800303</span></a>
+        <a class="ci" href="tel:+923324444555"><span class="k">UAN</span><span class="v">(+92) 332 4444 555</span></a>
+        <a class="ci" href="https://wa.me/923340800303" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">+92 334 0800 303</span></a>
+        <a class="ci" href="mailto:info@whitehouseproperty.pk"><span class="k">Email</span><span class="v">info@whitehouseproperty.pk</span></a>
+        <div class="ci"><span class="k">Office</span><span class="v">Plaza #15, Mini Commercial, Express Way, Phase 7, Bahria Town, Islamabad 46220</span></div>
+      </div>
+      <p class="hrs">Office hours: to be confirmed.</p>
+    </div>
+
+    <form class="lead rise d1" id="lead" novalidate>
+      <h3>Send an enquiry</h3>
+      <p class="sub">Fields marked * are required.</p>
+
+      <div class="g2">
+        <div class="fld">
+          <label for="fName">Full name *</label>
+          <input id="fName" name="name" autocomplete="name">
+          <span class="err" id="eName">Please enter your full name (at least 3 characters).</span>
+        </div>
+        <div class="fld">
+          <label for="fPhone">Phone / WhatsApp *</label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX">
+          <span class="err" id="ePhone">Enter a valid Pakistani mobile number, for example 03XX XXXXXXX.</span>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="fld">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <span class="err" id="eEmail">Enter a valid email address.</span>
+        </div>
+        <div class="fld">
+          <label for="fCity">City *</label>
+          <select id="fCity" name="city"><option value="">Select a city</option><option>Islamabad</option><option>Rawalpindi</option><option>Other</option></select>
+          <span class="err" id="eCity">Please select a city.</span>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="fld">
+          <label for="fInterest">I am looking to *</label>
+          <select id="fInterest" name="interest">
+            <option value="">Select one</option>
+            <option>Rent a property</option><option>Buy a property</option><option>Sell or list my property</option>
+            <option>Property management</option><option>Career opportunity</option><option>Something else</option>
+          </select>
+          <span class="err" id="eInterest">Please choose what you are looking for.</span>
+        </div>
+        <div class="fld">
+          <label for="fPType">Property type</label>
+          <select id="fPType" name="ptype"><option value="">Not sure</option><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option></select>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="fld">
+          <label for="fBudget2">Budget</label>
+          <select id="fBudget2" name="budget">
+            <option value="">Prefer not to say</option>
+            <option>Rent: lower range</option><option>Rent: middle range</option><option>Rent: upper range</option>
+            <option>Buy: lower range</option><option>Buy: middle range</option><option>Buy: upper range</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="fTime">When do you plan to move?</label>
+          <select id="fTime" name="timeline"><option value="">Not sure</option><option>Within 1 month</option><option>1 to 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label for="fMsg">Message</label>
+        <textarea id="fMsg" name="message" rows="3" placeholder="Preferred area, size, must-haves, or questions."></textarea>
+      </div>
+
+      <div class="fld">
+        <span class="lbl">Preferred contact</span>
+        <div class="seg" id="pref" role="group" aria-label="Preferred contact">
+          <button type="button" aria-pressed="true" data-v="WhatsApp">WhatsApp</button>
+          <button type="button" aria-pressed="false" data-v="Phone call">Phone call</button>
+        </div>
+      </div>
+
+      <label class="checkrow"><input type="checkbox" id="fConsent" name="consent"> <span>I agree that White House Property may contact me about this enquiry. I can ask them to stop at any time. *</span></label>
+      <span class="err" id="eConsent">Please confirm your consent to be contacted.</span>
+
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="btn block" type="submit">Prepare my enquiry</button>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <h4>Your enquiry is ready</h4>
+        <p>Your details are sent only when you press the button below and send the message on WhatsApp. Nothing is stored on this page.</p>
+        <a class="btn wa sm" id="waOut" href="https://wa.me/923340800303" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+      <p class="fine">We use your details only to respond to your enquiry.</p>
+    </form>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+  <div class="wrap">
+    <div class="rise">
+      <span class="eyebrow">Careers</span>
+      <h3>We are hiring</h3>
+      <p>Join our professional team and grow with us. Send your CV on WhatsApp.</p>
+    </div>
+    <a class="btn" href="https://wa.me/923340800303?text=I%20would%20like%20to%20apply%20for%20a%20position%20at%20White%20House%20Property" target="_blank" rel="noopener">Apply on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand">
+          <img class="logo" src="logo.png" alt="White House Property Center logo">
+          <span class="bname" style="color:#f6f2ea">White House<small>Property Center</small></span>
+        </div>
+        <p style="margin-top:22px;max-width:320px">Real estate consultants, investors and agents in Rawalpindi and Islamabad.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/WhiteHouseProperty1" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/whitehousepropertycenter" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@WhiteHousePropertyCenterRwp" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.linkedin.com/in/white-house-property" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.tiktok.com/@whitehousepropertycenter" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><a href="#services">Services</a><a href="#listings">Properties</a><a href="#process">Process</a><a href="#faq">Questions</a></div>
+      <div><h4>Company</h4><a href="#about">About</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
+      <div><h4>Reach us</h4><a href="tel:+923340800303">0334 0800303</a><a href="mailto:info@whitehouseproperty.pk">info@whitehouseproperty.pk</a><a href="https://wa.me/923340800303" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="fbottom">
+      <span>&copy; 2026 White House Property Center. All rights reserved.</span>
+      <span>Terms, privacy policy and licence details to be added.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $ = (s, c=document) => c.querySelector(s);
+  const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA = 'https://wa.me/923340800303';
+
+  /* Scroll reveals: observer plus a scroll-position check, so content never stays hidden */
+  function reveal(el){ el.classList.add('in'); }
+  function checkAll(){
+    const h = innerHeight;
+    $$('.rise:not(.in), .words:not(.in), .wipe:not(.in), .eyebrow:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < h * 0.92 && r.bottom > 0) reveal(el);
+    });
+  }
+  if (reduce) { $$('.rise,.words,.wipe,.eyebrow').forEach(reveal); }
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), {threshold: 0, rootMargin: '0px 0px -8% 0px'});
+    $$('.rise,.words,.wipe,.eyebrow').forEach(el => io.observe(el));
+  }
+
+  /* Header, progress, hero parallax, process line */
+  const header = $('#top'), bar = $('#bar'), steps = $('#steps');
+  const layers = $$('.hero-bg .layer');
+  function onScroll(){
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle('solid', y > innerHeight * 0.5);
+    bar.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (!reduce && y < innerHeight * 1.2) layers.forEach(l => l.style.transform = `translate3d(0,${(y * parseFloat(l.dataset.speed)).toFixed(1)}px,0)`);
+    const r = steps.getBoundingClientRect();
+    steps.style.setProperty('--p', Math.min(Math.max((innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.3), 0), 1).toFixed(3));
+    checkAll();
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+  setTimeout(checkAll, 300);
+
+  /* Mobile menu */
+  const menuBtn = $('#menuBtn'), nav = $('#nav');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    header.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* Count-up stats */
+  function countUp(el){
+    const t = +el.dataset.count;
+    if (reduce) return;
+    el.textContent = '0';
+    const s = performance.now();
+    (function step(n){
+      const p = Math.min((n - s) / 1600, 1);
+      el.textContent = Math.round(t * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(s);
+  }
+  const cio = new IntersectionObserver((es, o) => es.forEach(e => {
+    if (e.isIntersecting) { countUp(e.target); o.unobserve(e.target); }
+  }), {threshold: .6});
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* Architectural scenes for listings (inline SVG, warm palette) */
+  const SCENES = {
+    villa: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3428"/><stop offset="1" stop-color="#141a1d"/></linearGradient></defs><rect width="640" height="420" fill="url(#vs)"/><circle cx="500" cy="110" r="46" fill="#e88f68" fill-opacity=".3"/><rect x="0" y="330" width="640" height="90" fill="#0e1214"/><g fill="#2a2e31"><rect x="110" y="200" width="300" height="130"/><rect x="250" y="150" width="200" height="60"/><rect x="390" y="230" width="150" height="100"/></g><rect x="110" y="196" width="300" height="6" fill="#4a4540"/><rect x="250" y="146" width="200" height="6" fill="#4a4540"/><g fill="#f2b48f" fill-opacity=".35"><rect x="130" y="222" width="50" height="60"/><rect x="200" y="222" width="50" height="60"/><rect x="270" y="168" width="50" height="34"/><rect x="340" y="168" width="50" height="34"/><rect x="410" y="250" width="40" height="50"/></g><rect x="120" y="272" width="90" height="10" fill="#3a3d40"/><rect x="330" y="272" width="90" height="10" fill="#3a3d40"/><path d="M60 330 Q200 310 340 330" stroke="#f2b48f" stroke-opacity=".3" fill="none"/></svg>`,
+    apartment: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#1d2326"/><circle cx="300" cy="90" r="60" fill="#e88f68" fill-opacity=".25"/><g fill="#2c3134"><rect x="140" y="40" width="180" height="380"/><rect x="330" y="110" width="170" height="310"/></g><g fill="#f2b48f" fill-opacity=".35"><rect x="160" y="70" width="34" height="40"/><rect x="210" y="70" width="34" height="40"/><rect x="260" y="70" width="34" height="40"/><rect x="160" y="130" width="34" height="40"/><rect x="210" y="130" width="34" height="40"/><rect x="260" y="130" width="34" height="40"/><rect x="160" y="190" width="34" height="40"/><rect x="210" y="190" width="34" height="40"/><rect x="260" y="190" width="34" height="40"/><rect x="350" y="150" width="32" height="40"/><rect x="396" y="150" width="32" height="40"/><rect x="442" y="150" width="32" height="40"/><rect x="350" y="210" width="32" height="40"/><rect x="396" y="210" width="32" height="40"/><rect x="442" y="210" width="32" height="40"/></g><rect y="390" width="640" height="30" fill="#0e1214"/></svg>`,
+    plot: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#2a2a24"/><g fill="#7d8b7c" fill-opacity=".35"><rect x="150" y="90" width="340" height="250"/></g><g fill="none" stroke="#e88f68" stroke-width="1.5"><rect x="150" y="90" width="340" height="250"/></g><g stroke="#f2b48f" stroke-opacity=".5" stroke-dasharray="4 6"><path d="M320 90 V340 M150 215 H490"/></g><g fill="#f2b48f"><circle cx="150" cy="90" r="4"/><circle cx="490" cy="90" r="4"/><circle cx="150" cy="340" r="4"/><circle cx="490" cy="340" r="4"/></g><text x="320" y="390" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" letter-spacing="3" fill="#f2b48f" fill-opacity=".7">PLOT LAYOUT</text></svg>`,
+    commercial: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#1f2427"/><rect x="60" y="70" width="520" height="280" fill="#2b3134"/><rect x="60" y="62" width="520" height="22" fill="#4a4540"/><rect x="200" y="78" width="240" height="18" fill="#e88f68" fill-opacity=".6"/><g fill="#f2b48f" fill-opacity=".3"><rect x="90" y="150" width="90" height="170"/><rect x="200" y="150" width="90" height="170"/><rect x="320" y="150" width="90" height="170"/><rect x="440" y="150" width="90" height="170"/></g><rect x="60" y="330" width="520" height="20" fill="#0e1214"/><rect y="350" width="640" height="70" fill="#0e1214"/></svg>`,
+    villa2: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b08f"/><stop offset=".55" stop-color="#6b4a3c"/><stop offset="1" stop-color="#1c2326"/></linearGradient></defs><rect width="640" height="420" fill="url(#v2s)"/><circle cx="470" cy="120" r="44" fill="#f6d2b6" fill-opacity=".7"/><rect y="300" width="640" height="120" fill="#16201e"/><g fill="#2b2f32"><rect x="90" y="180" width="330" height="130"/><rect x="200" y="120" width="170" height="60"/><rect x="420" y="210" width="140" height="100"/></g><rect x="90" y="176" width="330" height="8" fill="#4a4540"/><g fill="#f6d2b6" fill-opacity=".75"><rect x="110" y="205" width="48" height="56"/><rect x="180" y="205" width="48" height="56"/><rect x="250" y="205" width="48" height="56"/><rect x="330" y="205" width="48" height="56"/><rect x="222" y="138" width="40" height="30"/><rect x="290" y="138" width="40" height="30"/><rect x="440" y="232" width="34" height="46"/></g><rect x="120" y="330" width="330" height="42" fill="#3f8c93" fill-opacity=".55"/><path d="M120 340 H450 M120 355 H450" stroke="#f6d2b6" stroke-opacity=".35"/><g fill="#2f4a3e"><circle cx="520" cy="250" r="34"/><circle cx="40" cy="250" r="26"/></g><rect x="500" y="280" width="8" height="40" fill="#3a2a22"/></svg>`,
+    apartment2: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#2a2f33"/><circle cx="520" cy="80" r="50" fill="#e88f68" fill-opacity=".3"/><rect x="60" y="50" width="520" height="340" fill="#363b3f"/><rect x="60" y="40" width="520" height="14" fill="#4a4540"/><g fill="#f2b48f" fill-opacity=".45"><rect x="90" y="90" width="110" height="110"/><rect x="250" y="90" width="110" height="110"/><rect x="410" y="90" width="110" height="110"/><rect x="90" y="250" width="110" height="110"/><rect x="250" y="250" width="110" height="110"/><rect x="410" y="250" width="110" height="110"/></g><g stroke="#1e2326" stroke-width="3"><path d="M90 200 H200 M250 200 H360 M410 200 H520 M90 360 H200 M250 360 H360 M410 360 H520"/></g><g fill="#3f7a5a"><circle cx="110" cy="352" r="10"/><circle cx="430" cy="352" r="10"/></g><rect y="390" width="640" height="30" fill="#0e1214"/></svg>`,
+    plot2: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#2d3b32"/><rect width="640" height="140" fill="#3a3a33"/><rect y="120" width="640" height="26" fill="#1a1d1f"/><path d="M0 133 H640" stroke="#e88f68" stroke-opacity=".45" stroke-dasharray="10 10"/><rect x="160" y="170" width="300" height="200" fill="#3f5a48"/><rect x="160" y="170" width="300" height="200" fill="none" stroke="#f2b48f" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"/><g fill="#2f4a3a"><circle cx="110" cy="230" r="34"/><circle cx="90" cy="320" r="26"/><circle cx="520" cy="280" r="38"/><circle cx="540" cy="200" r="22"/></g><g fill="#f2b48f"><circle cx="160" cy="170" r="5"/><circle cx="460" cy="170" r="5"/><circle cx="160" cy="370" r="5"/><circle cx="460" cy="370" r="5"/></g><text x="310" y="400" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" letter-spacing="3" fill="#f2b48f" fill-opacity=".8">CORNER PLOT · ILLUSTRATIVE</text></svg>`,
+    office2: `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="o2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3530"/><stop offset="1" stop-color="#15191b"/></linearGradient></defs><rect width="640" height="420" fill="url(#o2)"/><rect x="140" y="50" width="360" height="330" fill="#262c2f"/><rect x="140" y="50" width="360" height="12" fill="#4a4540"/><g fill="#5b6c70" fill-opacity=".55"><rect x="160" y="70" width="60" height="290"/><rect x="230" y="70" width="60" height="290"/><rect x="300" y="70" width="60" height="290"/><rect x="370" y="70" width="60" height="290"/><rect x="440" y="70" width="40" height="290"/></g><g fill="#f2b48f" fill-opacity=".3"><rect x="160" y="110" width="60" height="30"/><rect x="230" y="200" width="60" height="30"/><rect x="370" y="150" width="60" height="30"/><rect x="300" y="270" width="60" height="30"/></g><rect y="380" width="640" height="40" fill="#0e1214"/></svg>`
+  };
+  const LISTINGS = [
+    {id:1, feat:true, scene:'villa', name:'10 Marla Luxury Double Unit House', purpose:'rent', type:'House', area:'Bahria Town', price:'Price on request',
+     specs:['10 Marla','5 bedrooms','5 bathrooms','2 kitchens','Solar installed'],
+     desc:'Phase 7. Four minutes from G.T. Road, walking distance to a mosque, close to commercial areas.', sample:false},
+    {id:2, scene:'apartment', name:'Modern 3-Bedroom Apartment', purpose:'rent', type:'Apartment', area:'Islamabad', price:'Sample: PKR 120,000 / month',
+     specs:['3 bedrooms','2 bathrooms','Parking'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:3, scene:'plot', name:'Residential Plot', purpose:'buy', type:'Plot', area:'DHA', price:'Sample: PKR 1.5 crore',
+     specs:['1 Kanal','Corner plot'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:4, scene:'commercial', name:'Commercial Shop Space', purpose:'buy', type:'Commercial', area:'Rawalpindi', price:'Sample: PKR 85 lakh',
+     specs:['400 sq ft','Ground floor'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:5, scene:'villa2', name:'Sample Family Villa', purpose:'buy', type:'House', area:'Islamabad', price:'Sample: PKR 3.2 crore', specs:['1 Kanal','4 bedrooms','Lawn'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:6, scene:'apartment2', name:'Sample Executive Flat', purpose:'rent', type:'Apartment', area:'Rawalpindi', price:'Sample: PKR 65,000 / month', specs:['2 bedrooms','2 bathrooms','Lift'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:7, scene:'plot2', name:'Sample Corner Plot', purpose:'buy', type:'Plot', area:'Bahria Town', price:'Sample: PKR 95 lakh', specs:['10 Marla','Corner'], desc:'Sample listing. Replace with a live property.', sample:true},
+    {id:8, scene:'office2', name:'Sample Office Floor', purpose:'rent', type:'Commercial', area:'Islamabad', price:'Sample: PKR 250,000 / month', specs:['2,000 sq ft','Parking'], desc:'Sample listing. Replace with a live property.', sample:true}
+  ];
+
+  const st = {purpose:'all', type:'', q:''};
+  const grid = $('#grid'), empty = $('#empty');
+
+  function card(l){
+    const msg = encodeURIComponent('I am interested in: ' + l.name + ' (' + l.area + ')');
+    return `<article class="lcard${l.feat ? ' feat' : ''}">
+      <div class="frame">
+        <div class="art">${SCENES[l.scene]}</div>
+        <span class="tag">${l.purpose === 'rent' ? 'For rent' : 'For sale'}</span>
+        ${l.sample ? '<span class="tag s">Sample</span>' : ''}
+        <span class="slot">${l.sample ? 'Illustrative' : 'Photographs to be supplied'}</span>
+      </div>
+      <div class="info">
+        <span class="loc">${l.type} &middot; ${l.area}</span>
+        <h3>${l.name}</h3>
+        <span class="price">${l.price}</span>
+        <div class="specs">${l.specs.map(s => `<span>${s}</span>`).join('')}</div>
+        <p>${l.desc}</p>
+        <a class="link" href="${WA}?text=${msg}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+    </article>`;
+  }
+
+  function render(){
+    const q = st.q.trim().toLowerCase();
+    const list = LISTINGS.filter(l =>
+      (st.purpose === 'all' || l.purpose === st.purpose) &&
+      (!st.type || l.type === st.type) &&
+      (!q || (l.name + ' ' + l.area + ' ' + l.type).toLowerCase().includes(q)));
+    grid.innerHTML = list.map(card).join('');
+    empty.classList.toggle('show', list.length === 0);
+    const arts = $$('.art', grid);
+    if (reduce) arts.forEach(a => a.classList.add('in'));
+    else requestAnimationFrame(() => arts.forEach((a, i) => setTimeout(() => a.classList.add('in'), 120 * i)));
+    setTimeout(checkAll, 50);
+  }
+  let swapTimer = null;
+  function filterTo(fn){
+    if (reduce) { fn(); render(); return; }
+    grid.classList.add('swap');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => { fn(); render(); grid.classList.remove('swap'); }, 380);
+  }
+  function setPurpose(p){
+    st.purpose = p;
+    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === p)));
+  }
+  $$('.chip').forEach(c => c.addEventListener('click', () => filterTo(() => setPurpose(c.dataset.f))));
+  $('#fSearch').addEventListener('input', e => filterTo(() => { st.q = e.target.value; }));
+  $('#fType').addEventListener('change', e => filterTo(() => { st.type = e.target.value; }));
+  render();
+
+  /* Quick search */
+  const qs = $('#qs');
+  $$('[data-p]', qs).forEach(b => b.addEventListener('click', () => {
+    $$('[data-p]', qs).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  qs.addEventListener('submit', e => {
+    e.preventDefault();
+    const p = $('[data-p][aria-pressed="true"]', qs).dataset.p;
+    const type = $('#qType').value;
+    $('#fType').value = type;
+    filterTo(() => { setPurpose(p === 'rent' ? 'rent' : 'buy'); st.type = type; });
+    $('#listings').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  });
+
+  /* Enquiry form: validation and WhatsApp handoff (no backend) */
+  const form = $('#lead');
+  const rules = [
+    {f:'#fName',     e:'#eName',     ok: el => el.value.trim().length >= 3},
+    {f:'#fPhone',    e:'#ePhone',    ok: el => /^(\+?92|0)3\d{2}\d{7}$/.test(el.value.replace(/[\s-]/g,''))},
+    {f:'#fEmail',    e:'#eEmail',    ok: el => el.value.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())},
+    {f:'#fCity',     e:'#eCity',     ok: el => el.value !== ''},
+    {f:'#fInterest', e:'#eInterest', ok: el => el.value !== ''},
+    {f:'#fConsent',  e:'#eConsent',  ok: el => el.checked}
+  ];
+  function validate(r){
+    const el = $(r.f), good = r.ok(el);
+    el.setAttribute('aria-invalid', String(!good));
+    $(r.e).classList.toggle('show', !good);
+    return good;
+  }
+  rules.forEach(r => {
+    const el = $(r.f);
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => validate(r));
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(r); });
+  });
+
+  let pref = 'WhatsApp';
+  $$('#pref button').forEach(b => b.addEventListener('click', () => {
+    $$('#pref button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    pref = b.dataset.v;
+  }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.website.value) return; /* honeypot */
+    const results = rules.map(validate);
+    if (results.includes(false)) { $(rules[results.indexOf(false)].f).focus(); return; }
+    const f = new FormData(form);
+    const text = [
+      'Website enquiry',
+      'Name: ' + f.get('name'),
+      'Phone: ' + f.get('phone'),
+      'Email: ' + (f.get('email') || '-'),
+      'City: ' + f.get('city'),
+      'Looking to: ' + f.get('interest'),
+      'Property type: ' + (f.get('ptype') || '-'),
+      'Budget: ' + (f.get('budget') || '-'),
+      'Timeline: ' + (f.get('timeline') || '-'),
+      'Preferred contact: ' + pref,
+      'Message: ' + (f.get('message') || '-')
+    ].join('\n');
+    $('#waOut').href = WA + '?text=' + encodeURIComponent(text);
+    const done = $('#done');
+    done.classList.add('show');
+    done.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  });
+})();
+</script>
+</body>
+</html>
